@@ -1,0 +1,58 @@
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="text-xl font-semibold text-gray-900">Purchase Receipts</h2>
+        </div>
+    </x-slot>
+
+    <div class="py-8">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <form method="GET" class="mb-5 grid gap-3 rounded-lg border bg-white p-4 shadow-sm md:grid-cols-[1fr_repeat(4,150px)_auto]">
+                <input name="q" value="{{ request('q') }}" class="rounded-md border-gray-300 text-sm" placeholder="Invoice or supplier">
+                <input name="date_from" value="{{ request('date_from') }}" type="date" class="rounded-md border-gray-300 text-sm" title="Date from">
+                <input name="date_to" value="{{ request('date_to') }}" type="date" class="rounded-md border-gray-300 text-sm" title="Date to">
+                <input name="time_from" value="{{ request('time_from') }}" type="time" class="rounded-md border-gray-300 text-sm" title="Time from">
+                <input name="time_to" value="{{ request('time_to') }}" type="time" class="rounded-md border-gray-300 text-sm" title="Time to">
+                <button class="rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white">Search</button>
+            </form>
+
+            <div class="overflow-hidden rounded-lg border bg-white shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[920px] table-fixed divide-y text-sm">
+                        <thead class="bg-gray-50 text-left text-xs uppercase text-gray-500">
+                            <tr>
+                                <th class="px-4 py-3">Invoice</th>
+                                <th class="px-4 py-3">Date</th>
+                                <th class="px-4 py-3">Supplier</th>
+                                <th class="px-4 py-3">Warehouse</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3 text-right">Total</th>
+                                <th class="px-4 py-3 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            @forelse ($purchases as $purchase)
+                                <tr>
+                                    <td class="px-4 py-3 font-semibold">{{ $purchase->invoice_no }}</td>
+                                    <td class="px-4 py-3">{{ $purchase->purchase_date?->format('Y-m-d') }}</td>
+                                    <td class="px-4 py-3">{{ $purchase->supplier?->name ?? '-' }}</td>
+                                    <td class="px-4 py-3">{{ $purchase->warehouse?->name ?? '-' }}</td>
+                                    <td class="px-4 py-3">{{ ucfirst($purchase->status) }} / {{ ucfirst($purchase->payment_status) }}</td>
+                                    <td class="px-4 py-3 text-right font-semibold">{{ number_format($purchase->grand_total, 2) }}</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <a href="{{ route('purchases.receipt', $purchase) }}" class="font-semibold text-gray-900">View</a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="px-4 py-8 text-center text-gray-500">No purchase receipts found.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-4">{{ $purchases->links() }}</div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --pos-bg: #f6f8fc;
+    --pos-surface: #ffffff;
+    --pos-surface-soft: #f0f7ff;
+    --pos-border: #dbe7f3;
+    --pos-primary: #2563eb;
+    --pos-primary-dark: #1d4ed8;
+    --pos-accent: #0f766e;
+    --pos-warning: #b45309;
+    --pos-text: #0f172a;
+    --pos-muted: #64748b;
+}
+
+body {
+    background: var(--pos-bg);
+    color: var(--pos-text);
+}
+
+aside.fixed {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    border-color: var(--pos-border);
+}
+
+header.border-b {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: var(--pos-border);
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+
+.bg-white {
+    background-color: var(--pos-surface) !important;
+}
+
+.border,
+.border-gray-200,
+.border-gray-300 {
+    border-color: var(--pos-border) !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.06) !important;
+}
+
+.bg-gray-50,
+.bg-gray-100 {
+    background-color: var(--pos-surface-soft) !important;
+}
+
+.bg-gray-900 {
+    background-color: var(--pos-primary) !important;
+}
+
+.hover\:bg-gray-800:hover,
+.hover\:bg-gray-900:hover {
+    background-color: var(--pos-primary-dark) !important;
+}
+
+.bg-emerald-700 {
+    background-color: var(--pos-accent) !important;
+}
+
+.text-gray-900 {
+    color: var(--pos-text) !important;
+}
+
+.text-gray-500,
+.text-gray-600,
+.text-gray-700 {
+    color: var(--pos-muted) !important;
+}
+
+input,
+select,
+textarea {
+    border-color: #cbd8e6 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--pos-primary) !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+nav a.bg-gray-900 {
+    background: linear-gradient(135deg, var(--pos-primary), #38bdf8) !important;
+    color: #ffffff !important;
+}
+
+.overflow-x-auto {
+    max-width: 100%;
+    overflow-x: auto !important;
+}
+
+.overflow-x-auto table {
+    width: 100% !important;
+}
+
+.overflow-x-auto th,
+.overflow-x-auto td {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
